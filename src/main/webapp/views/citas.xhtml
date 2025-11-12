@@ -1,0 +1,55 @@
+import com.google.gson.Gson;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+// Clase que representa la estructura del JSON de respuesta
+class ApiResponse {
+    String status;
+    String message;
+    // Si tu JSON tiene más campos, los agregas aquí
+}
+
+public class ConsumirWebService {
+
+    public static void main(String[] args) {
+        try {
+            // URL del web service
+            String url = "https://jsonplaceholder.typicode.com/posts/1"; // Ejemplo de API pública
+
+            // Crear la conexión HTTP
+            HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();
+            con.setRequestMethod("GET");
+            con.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+
+            // Leer la respuesta del servidor en UTF-8
+            BufferedReader in = new BufferedReader(
+                    new InputStreamReader(con.getInputStream(), "UTF-8")
+            );
+
+            StringBuilder response = new StringBuilder();
+            String line;
+            while ((line = in.readLine()) != null) {
+                response.append(line);
+            }
+            in.close();
+
+            // Mostrar el JSON crudo (opcional)
+            System.out.println("Respuesta JSON:");
+            System.out.println(response.toString());
+
+            // Convertir el JSON a un objeto Java usando Gson
+            Gson gson = new Gson();
+            ApiResponse apiResponse = gson.fromJson(response.toString(), ApiResponse.class);
+
+            // Mostrar datos del objeto
+            System.out.println("\nDatos parseados:");
+            System.out.println("Status: " + apiResponse.status);
+            System.out.println("Message: " + apiResponse.message);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

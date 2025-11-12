@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Lista de Usuarios</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: auto;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</h:head>
+<h:body>
+    <h1>Usuarios Registrados</h1>
+
+    <h:dataTable value="#{usuariosApiController.usuarios}" var="u" styleClass="table">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            <h:outputText value="#{u.id}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Nombre</f:facet>
+            <h:outputText value="#{u.nombre}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Correo</f:facet>
+            <h:outputText value="#{u.correo}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Fecha Registro</f:facet>
+            <h:outputText value="#{u.fechaRegistro}">
+                <f:convertDateTime pattern="dd/MM/yyyy" />
+            </h:outputText>
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>

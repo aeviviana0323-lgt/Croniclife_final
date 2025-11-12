@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<ui:composition 
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:f="http://xmlns.jcp.org/jsf/core"
+    xmlns:p="http://primefaces.org/ui"
+    template="./TemplateDashboard.xhtml">
+
+    <!-- HEADER / TOP -->
+    <ui:define name="top">
+        <h:outputStylesheet library="css" name="styles.css"/>
+        <title>Inicio</title>
+
+        <img class="mar" src="#{request.contextPath}/resources/imagenes/Logo.png" width="300" alt="logo" />
+
+        <header>
+            <nav>
+                <ul style="display:inline;">
+                    <li><h:link outcome="dashboard" styleClass="problem"><strong>INICIO</strong></h:link></li>
+                    <li><h:link outcome="preguntasFrecuentes" styleClass="problem"><strong>PREGUNTAS FRECUENTES</strong></h:link></li>
+                    <li><h:link outcome="canalesContacto" styleClass="problem"><strong>CANALES DE CONTACTO</strong></h:link></li>
+                    <li><h:link outcome="quienesSomos" styleClass="problem"><strong>¿QUIÉNES SOMOS?</strong></h:link></li>
+                    <li>
+                        <h:link outcome="login" styleClass="problem">
+                            <h:outputText value="INICIAR SESIÓN"/>
+                        </h:link>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+    </ui:define>
+
+    <!-- LEFT -->
+    <ui:define name="left">
+        <!-- Puedes poner el menú lateral si tienes -->
+        <h:outputText value="Menú lateral aquí (left)"/>
+    </ui:define>
+
+    <!-- CONTENT -->
+    <ui:define name="content">
+        <h:panelGroup layout="block">
+            <h1>Dashboard de Solicitudes</h1>
+        </h:panelGroup>
+
+        <!-- Formulario único para evitar conflictos -->
+        <h:form id="dashboardForm">
+
+            <!-- Botón para cargar solicitudes -->
+            <p:commandButton value="Cargar Solicitudes"
+                             action="#{solicitudesBean.loadSolicitudes}"
+                             update="chartPanel tablaSolicitudes"
+                             style="margin-bottom:1rem;"/>
+
+            <!-- Gráfico de barras de solicitudes por ciudad -->
+            <p:panel id="chartPanel" header="Solicitudes por Ciudad" style="margin-bottom:2rem;">
+                <p:chart type="bar" model="#{solicitudesBean.barModel}" style="height:300px;"/>
+            </p:panel>
+
+            <!-- Tabla con las solicitudes -->
+            <p:dataTable id="tablaSolicitudes"
+                         value="#{solicitudesBean.solicitudesList}"
+                         var="solicitud"
+                         paginator="true"
+                         rows="10"
+                         emptyMessage="No hay solicitudes disponibles"
+                         rowKey="#{solicitud.idSolicitud}">
+
+                <p:column headerText="ID">
+                    <h:outputText value="#{solicitud.idSolicitud}" />
+                </p:column>
+
+                <p:column headerText="Nombre Completo">
+                    <h:outputText value="#{solicitud.nombreCompleto}" />
+                </p:column>
+
+                <p:column headerText="Ciudad">
+                    <h:outputText value="#{solicitud.ciudad}" />
+                </p:column>
+
+                <p:column headerText="Estado">
+                    <h:outputText value="#{solicitud.confirmaTerminos ? 'Confirmado' : 'Pendiente'}" />
+                </p:column>
+
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+
+    <!-- FOOTER / BOTTOM -->
+    <ui:define name="bottom">
+        <footer>
+            <p>Todos los derechos reservados © 2025</p>
+        </footer>
+    </ui:define>
+
+</ui:composition>

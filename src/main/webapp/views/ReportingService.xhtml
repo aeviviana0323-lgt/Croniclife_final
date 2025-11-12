@@ -1,0 +1,51 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                template="./Reportes.xhtml">
+
+  <ui:define name="content">
+    <div class="container">
+
+      <h3 style="color:#33AEAE; text-align:center; margin-top:30px;">
+        ¡Hola, #{login.usuarioValidado.primerNombre}!
+      </h3>
+
+      <h3 style="color:#33AEAE; text-align:center; margin-top:30px;">
+        REPORTING SERVICE
+      </h3>
+
+      <!-- ✅ Un solo formulario -->
+      <h:form style="width:100%;" styleClass="table-responsive">
+<h2>Diabetes (% 20–79) – Colombia (World Bank)</h2>
+<h:form>
+  <div class="status">
+    <strong>Estado:</strong> #{webServiceMenBean.mensajeEstado}<br/>
+    <strong>Registros:</strong> #{webServiceMenBean.cantidadRegistros}
+  </div>
+
+  <h:commandButton value="Refrescar Datos"
+                   action="#{webServiceMenBean.refrescar}"
+                   styleClass="button" />
+
+  <h:dataTable value="#{webServiceMenBean.serie}" var="p"
+               rendered="#{not empty webServiceMenBean.serie}"
+               border="1" cellpadding="5">
+    <h:column>
+      <f:facet name="header">Año</f:facet>
+      #{p.year}
+    </h:column>
+    <h:column>
+      <f:facet name="header">% Población con diabetes</f:facet>
+      #{p.value}
+    </h:column>
+  </h:dataTable>
+
+  <h:outputText value="No hay datos disponibles"
+                rendered="#{empty webServiceMenBean.serie and webServiceMenBean.cantidadRegistros == 0}"
+                style="font-style: italic; color: #666;"/>
+</h:form>
+      </h:form>
+    </div>
+  </ui:define>
+</ui:composition>
